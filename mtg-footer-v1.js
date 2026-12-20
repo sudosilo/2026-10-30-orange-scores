@@ -166,6 +166,17 @@
       + '@media (prefers-reduced-motion: reduce){'
       + '.mtg-flag-btn,.mtg-seal-btn,.mtg-seal-panel{transition:none;}}';
 
+    // Hold the footer's own look against app styles that target every button or link (menus, panels).
+    css += '.mtg-seal{width:100%!important;max-width:none!important;margin:0!important;text-align:center!important;}'
+      + '.mtg-seal button{-webkit-appearance:none!important;appearance:none!important;background:none!important;border:0!important;'
+      + 'padding:0!important;margin:0!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;'
+      + 'box-shadow:none!important;border-radius:0!important;text-transform:none!important;letter-spacing:normal!important;color:inherit!important;}'
+      + '.mtg-seal .mtg-flag-btn,.mtg-seal .mtg-seal-btn{display:flex!important;line-height:0!important;flex:none!important;}'
+      + '.mtg-seal .mtg-seal-row{flex-wrap:wrap!important;justify-content:center!important;row-gap:8px!important;}'
+      + '.mtg-seal .mtg-seal-label{flex:1 1 150px!important;min-width:0!important;}'
+      + '.mtg-seal .mtg-seal-ask{display:inline-block!important;font-family:inherit!important;font-size:12px!important;font-weight:400!important;'
+      + 'line-height:1.35!important;color:#7a2e28!important;text-decoration:underline!important;}'
+      + '.mtg-seal svg,.mtg-seal img{background:none!important;max-width:none!important;}';
     var style = document.createElement("style");
     style.textContent = css;
     head.appendChild(style);
@@ -226,7 +237,18 @@
     // <div id="mtgSealContainer"> anywhere and the seal lands there instead,
     // which is how the landing screen pins it to its own bottom edge rather
     // than the bottom of the whole document.
-    var sealContainer = document.getElementById("mtgSealContainer") || document.body;
+    // Full screen apps never scroll, so the bottom of the page sits under the app. There the footer goes to the bottom of the side menu.
+    function spot() {
+      var c = document.getElementById("mtgSealContainer");
+      if (c) return c;
+      var b = getComputedStyle(document.body).overflowY, h = getComputedStyle(document.documentElement).overflowY;
+      if (b === "hidden" || h === "hidden" || b === "clip" || h === "clip") {
+        var ids = ["sideMenu", "menu", "drawer", "sidebar", "sideNav", "navMenu"];
+        for (var i = 0; i < ids.length; i++) { var m = document.getElementById(ids[i]); if (m) return m; }
+      }
+      return document.body;
+    }
+    var sealContainer = spot();
     sealContainer.appendChild(seal);
 
     // One money tracking: each tap on the donate pill is counted for this site.
