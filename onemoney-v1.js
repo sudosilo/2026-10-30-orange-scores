@@ -1,6 +1,6 @@
 (function () {
   function ref(site) { return site.replace(/\.vercel\.app$/, "").replace(/[^a-z0-9_-]/g, "-"); }
-  fetch("/api/onemoney").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("/api/hit?onemoney=1").then(function (r) { return r.json(); }).then(function (d) {
     var rows = {}, taps = d.taps || {}, paid = d.paid || {}, cents = d.cents || {};
     Object.keys(taps).forEach(function (s) { var k = ref(s); rows[k] = rows[k] || { site: s, t: 0, p: 0, c: 0 }; rows[k].t += taps[s]; });
     Object.keys(paid).forEach(function (k) { rows[k] = rows[k] || { site: k, t: 0, p: 0, c: 0 }; rows[k].p += paid[k]; rows[k].c += cents[k] || 0; });

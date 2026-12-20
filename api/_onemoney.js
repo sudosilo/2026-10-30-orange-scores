@@ -6,7 +6,7 @@ const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wg
 
 function hash(raw) { const o = {}; for (let i = 0; i < (raw || []).length; i += 2) o[raw[i]] = Number(raw[i + 1]); return o; }
 
-module.exports = async function (req, res) {
+module.exports = async function onemoney(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Cache-Control', 'no-store');

@@ -232,7 +232,7 @@
     // One money tracking: each tap on the donate pill is counted for this site.
     var don = seal.querySelector(".mtg-donate");
     if (don) don.addEventListener("click", function () {
-      try { fetch(MTG_API + "/api/onemoney?site=" + encodeURIComponent(MTG_SITE), { mode: "cors", keepalive: true }).catch(function () {}); } catch (e) {}
+      try { fetch(MTG_API + "/api/hit?onemoney=1&site=" + encodeURIComponent(MTG_SITE), { mode: "cors", keepalive: true }).catch(function () {}); } catch (e) {}
     });
 
   })();
